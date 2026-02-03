@@ -1,11 +1,11 @@
-from typing import Callable, List, Tuple
+from typing import Callable
 
 
 Spell = Callable[[str], str]
 
 
 def spell_combiner(spell1: Spell, spell2: Spell
-                   ) -> Callable[[str], Tuple[str, str]]:
+                   ) -> Callable[[str], tuple[str, str]]:
     """
     Apply two spells to the same input and return both results.
     """
@@ -19,7 +19,7 @@ def power_amplifier(base_spell: Spell, multiplier: int) -> Spell:
     """
     def amplified(text: str) -> str:
         result = base_spell(text)
-        return f"{result} | amplified x{multiplier}"
+        return result * multiplier
 
     return amplified
 
@@ -29,10 +29,10 @@ def conditional_caster(condition: Callable[[str], bool], spell: Spell
     """
     Apply spell only if condition is met.
     """
-    return lambda text: spell(text) if condition(text) else "resisted"
+    return lambda text: spell(text) if condition(text) else "Spell fizzled"
 
 
-def spell_sequence(spells: List[Spell]) -> Callable[[str], List[str]]:
+def spell_sequence(spells: list[Spell]) -> Callable[[str], list[str]]:
     """
     Apply all spells to the same input and collect results.
     """
@@ -56,7 +56,8 @@ def has_will(statement: str) -> bool:
 
 
 class HigherMagicDemo:
-    def run(self) -> None:
+    @staticmethod
+    def run() -> None:
         statement = "Power follows will"
 
         print("Original:")
@@ -87,7 +88,7 @@ class HigherMagicDemo:
 
 
 def main() -> None:
-    HigherMagicDemo().run()
+    HigherMagicDemo.run()
 
 
 if __name__ == "__main__":
